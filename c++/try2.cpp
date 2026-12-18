@@ -38,6 +38,17 @@ class connection {
 class MySQLconn: public connection{
  int* buffer;
     public:
-    MySQLconn(){cout<<"MySQL connection"<<endl;}
-    ~MySQLconn(){cout<<"MySQL connection closed"<<endl;}
+    MySQLconn(){
+        buffer=new int[100];
+        cout<<"MySQL connection"<<endl;
+    }
+    ~MySQLconn(){
+        delete[] buffer;
+        cout<<"MySQL connection closed"<<endl;
+    }
+};
+int main(){
+    connection *conn=new MySQLconn();
+    delete conn;
+    return 0;
 }
